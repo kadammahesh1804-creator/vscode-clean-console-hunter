@@ -1,0 +1,88 @@
+{
+  "name": "clean-console-hunter",
+  "displayName": "Clean Console & TODO Hunter",
+  "description": "Find, highlight, comment out, or safely remove console.log/debugger statements and summarize TODO/FIXME comments. Zero dependencies.",
+  "version": "1.0.0",
+  "publisher": "kadammahesh1804-creator",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "console.log",
+    "debugger",
+    "todo",
+    "fixme",
+    "cleanup",
+    "javascript",
+    "typescript",
+    "free"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kadammahesh1804-creator/vscode-clean-console-hunter.git"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:html",
+    "onLanguage:vue",
+    "onLanguage:svelte"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cleanConsoleHunter.scanFile",
+        "title": "Console Hunter: Scan Current File"
+      },
+      {
+        "command": "cleanConsoleHunter.removeLogs",
+        "title": "Console Hunter: Remove Debug Logs & debugger;"
+      },
+      {
+        "command": "cleanConsoleHunter.commentLogs",
+        "title": "Console Hunter: Comment Out Debug Logs"
+      },
+      {
+        "command": "cleanConsoleHunter.showTodos",
+        "title": "Console Hunter: Show TODO / FIXME / HACK Summary"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "cleanConsoleHunter.scanFile",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Clean Console & TODO Hunter",
+      "properties": {
+        "cleanConsoleHunter.highlightInEditor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight console.log and debugger statements directly inside the editor."
+        },
+        "cleanConsoleHunter.includeWarn": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include console.warn when removing or commenting debug logs."
+        },
+        "cleanConsoleHunter.includeError": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include console.error when removing or commenting debug logs."
+        }
+      }
+    }
+  }
+}
